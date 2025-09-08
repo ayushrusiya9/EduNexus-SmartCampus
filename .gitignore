@@ -1,0 +1,22 @@
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment / virtual environment
+
+env/
+
+
+
+# Media files (user uploads)
+media/
+
+# Database files
+db.sqlite3
+
+# IDE / Editor files
+.vscode/
+
+
+

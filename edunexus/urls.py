@@ -14,6 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 from app_edunexus import views
@@ -80,4 +82,4 @@ urlpatterns = [
     path('manage_students_teacher/edit_student_teacher/<int:pk>/',views.edit_student_teacher,name='edit_student_teacher'),
     path('manage_students_teacher/delete_student_teacher/<int:pk>/',views.delete_student_teacher,name='delete_student_teacher'),
     path('Teacher_Dashboard/ebook_list',views.ebook_list_teacher,name='ebook_list_teacher'),
-]
+]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
