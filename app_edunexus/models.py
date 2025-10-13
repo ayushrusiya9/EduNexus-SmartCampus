@@ -6,7 +6,7 @@ from django.utils import timezone
 class User(models.Model):
     Name = models.CharField(max_length=50)
     Email = models.EmailField()
-    Contact = models.CharField(max_length=15)  # +91... ke liye CharField better hai
+    Contact = models.CharField(max_length=15)  
     Role = models.CharField(max_length=20, choices=[("Student", "Student"), ("Teacher", "Teacher")])
     Password = models.CharField(max_length=100)
 

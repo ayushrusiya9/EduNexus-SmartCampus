@@ -15,7 +15,7 @@ class SignupForm(forms.ModelForm):
         ("Teacher", "Teacher")
     ]
 
-    # Fields with required=False + Bootstrap widgets
+    # Fields with required=False or Bootstrap widgets
     Name = forms.CharField(
         required=False,
         widget=forms.TextInput(attrs={'class': 'form-control mb-3', 'placeholder': 'Enter Name'})
@@ -282,7 +282,7 @@ class StudentProfileForm(forms.ModelForm):
         return password
 
 
-# ================= TEACHER PROFILE FORM ===================
+# TEACHER PROFILE FORM
 class TeacherProfileForm(forms.ModelForm):
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Enter Password'}),
@@ -318,7 +318,7 @@ class TeacherProfileForm(forms.ModelForm):
         return name
 
 
-# ================= DEPARTMENT FORM ===================
+#DEPARTMENT FORM
 class DepartmentForm(forms.ModelForm):
     class Meta:
         model = Department
@@ -373,8 +373,6 @@ class StudentForm(forms.ModelForm):
             'department': forms.Select(attrs={'class': 'form-control'}),
         }
 
-
-
 class AnnouncementForm(forms.ModelForm):
     class Meta:
         model = Announcement
@@ -383,7 +381,6 @@ class AnnouncementForm(forms.ModelForm):
             'title': forms.TextInput(attrs={'class':'form-control', 'placeholder':'Enter title'}),
             'content': forms.Textarea(attrs={'class':'form-control', 'placeholder':'Enter content','rows':4}),
         }
-
 
 class NoticeForm(forms.ModelForm):
     class Meta:

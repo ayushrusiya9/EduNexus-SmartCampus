@@ -4,6 +4,8 @@ from .forms import SignupForm, LoginForm, StudentProfileForm,DepartmentForm,Teac
 from .models import User, StudentProfile,TeacherProfile,Department,EBook,Announcement,Notice
 from django.db.models import Q
 from django.core.mail import send_mail
+
+
 # Landing Page 
 def landing_page(request):
     return render(request, 'landing.html')
@@ -17,7 +19,7 @@ def why_choose_us(request):
 def contact(request):
     return render(request,'contact.html')
 
-# ---------------- Sign Up ----------------
+# Sign Up
 def sign_up(request):
     if request.method == 'POST':
         form = SignupForm(request.POST)
@@ -40,7 +42,7 @@ def sign_up(request):
     return render(request, "signup_login.html", {"form": form})
 
 
-# ---------------- Log In ----------------
+# Log In 
 def log_in(request):
     adminemail="admin@gmail.com"
     adminpass = 'admin'
@@ -622,13 +624,13 @@ def my_profile_teacher(request):
 
     return HttpResponse('<h1>Please Fill Your profile form</h1>')
 
-# edit teacher my profile 
+# edit teacher my profile
 def edit_my_profile_teacher(request, pk):
     user_id = request.session.get('user_id')
     if not user_id:
         return redirect('log_in')
 
-    # direct filter with first()
+    # Get teacher profile
     edit_profile = TeacherProfile.objects.filter(id=pk).first()
     if not edit_profile:
         return HttpResponse("Teacher Profile not found")
@@ -636,8 +638,21 @@ def edit_my_profile_teacher(request, pk):
     if request.method == 'POST':
         form = TeacherProfileForm(request.POST, request.FILES, instance=edit_profile)
         if form.is_valid():
-            form.save()
-            return redirect('my_profile_teacher')   # teacher profile view pe redirect karega
+            # Save TeacherProfile first
+            profile = form.save(commit=False)
+            profile.save()
+
+            # Update related User fields
+            user = profile.teacher
+            print("Teacher User:", user)
+
+            user.Name = request.POST.get('name', user.Name)
+            user.Email = request.POST.get('email', user.Email)
+            user.Password = request.POST.get('password', user.Password)
+            user.Contact = request.POST.get('contact', user.Contact)
+            user.save()
+
+            return redirect('my_profile_teacher')
     else:
         form = TeacherProfileForm(instance=edit_profile)
 
@@ -646,28 +661,40 @@ def edit_my_profile_teacher(request, pk):
     })
 
 
+
 # edit my profile
 def edit_my_profile(request, pk):
     user_id = request.session.get('user_id')
     if not user_id:
         return redirect('log_in')
 
-    # direct filter with first()
-    edit_profile = StudentProfile.objects.filter(id=pk).first()
-    if not edit_profile:
-        return HttpResponse("Profile not found")
+    edit_profile = StudentProfile.objects.get(id=pk)
 
     if request.method == 'POST':
         form = StudentProfileForm(request.POST, request.FILES, instance=edit_profile)
+        # print(StudentProfileForm())
         if form.is_valid():
-            form.save()
-            return redirect('my_profile')   # profile view pe redirect karega
+            # Save StudentProfile first
+            profile = form.save(commit=False)
+            profile.save()
+
+            # Update related User fields
+            user = profile.student
+            # print(user)
+            user.Name = request.POST.get('name', user.Name)
+            user.Email = request.POST.get('email', user.Email)
+            user.Password = request.POST.get('password', user.Password)
+            user.Contact = request.POST.get('contact', user.Contact)
+            user.save()
+
+            return redirect('my_profile')
     else:
         form = StudentProfileForm(instance=edit_profile)
 
     return render(request, 'student_dashboard.html', {
         "my_profile_edit_form": form
     })
+
 
 # help
 def help_section(request):
@@ -840,8 +867,8 @@ def toggle_read_later(request, pk):
 # Read Later list page
 def read_later_list(request):
     read_later_ids = request.session.get('read_later_list', [])
-    ebooks = EBook.objects.filter(id__in=read_later_ids)   #  correct filter
-    read_later_length = len(read_later_ids)                #  correct length
+    ebooks = EBook.objects.filter(id__in=read_later_ids)
+    read_later_length = len(read_later_ids)               
 
     return render(
         request,
@@ -865,7 +892,6 @@ def log_out(request):
 
 
 # for anouncement
-
 # List all announcements (for admin, teacher, student)
 def announcement_list(request):
     user_id = request.session.get('user_id')
@@ -874,7 +900,7 @@ def announcement_list(request):
     if not user_id and not admin_email:
         return redirect('log_in')
 
-    # Announcements sabke liye same
+    # Announcements sabke liye same 
     announcements = Announcement.objects.all().order_by('-created_at')
 
     # Admin ke liye
