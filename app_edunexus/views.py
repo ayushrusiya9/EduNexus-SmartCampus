@@ -106,15 +106,11 @@ def manage_teachers(request):
     admin_email = request.session.get('admin_email')
     if not admin_email:
         return redirect('log_in')
-    
-
     search_query = request.GET.get('search','')
-
     if search_query:
         all_teachers = TeacherProfile.objects.filter(Q(name__icontains=search_query) | Q(department__name__icontains = search_query))
     else:
         all_teachers = TeacherProfile.objects.all()
-
     return render(request,'admin_dashboard.html',{"manage_teachers":"manage_teachers","all_teachers":all_teachers})
  
 #  add teacher
@@ -125,6 +121,7 @@ def add_teachers(request):
     
     if request.method == 'POST':
         add_teacher_form = TeacherProfileForm(request.POST,request.FILES)
+        print(TeacherProfileForm())
         user_email = request.POST.get('email')
 
         if add_teacher_form.is_valid():
@@ -132,6 +129,7 @@ def add_teachers(request):
                 Name=add_teacher_form.cleaned_data.get('name'),
                 Email = user_email,
                 Role = "Teacher",
+                Contact = add_teacher_form.cleaned_data.get('contact'),
                 Password = add_teacher_form.cleaned_data.get('password')
             )
 
@@ -170,7 +168,7 @@ def edit_teacher(request, pk):
             # Update User object
             user.Name = form.cleaned_data.get('name')
             user.Email = user_email
-            user.Password = form.cleaned_data.get('password')  #
+            user.Password = form.cleaned_data.get('password') 
             user.save()
 
             # Update TeacherProfile

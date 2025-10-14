@@ -167,7 +167,7 @@ Admin - Dashboard
 <div class="container-fluid py-3">
   <div class="d-flex align-items-center mb-3">
     <h4 class="mb-0"><span class="brand-text" style="color:#007777;">Admin</span></h4>
-    <a href="{% url 'add_teachers' %}" class="ms-auto btn btn-sm btn-success">+ Add Teacher</a>
+    <a href="{% url 'add_teachers' %}" class="ms-auto btn btn-sm " style="background-color: #007777; color:#f8f9fa">+ Add Teacher</a>
   </div>
 </div>
 
@@ -181,7 +181,7 @@ Admin - Dashboard
              placeholder="Search Teacher..." 
              class="form-control me-sm-2 mb-2 mb-sm-0"
              value="{{ search_query }}">
-      <button type="submit" class="btn btn-primary  w-sm-auto">Search</button>
+      <button type="submit" class="btn   w-sm-auto" style="background-color: #007777; color:#f8f9fa " >Search</button>
     </form>
   </div>
   <!-- Teacher Table -->
@@ -257,6 +257,19 @@ Admin - Dashboard
       {% if add_teacher_form.email.errors %}
       <div class="text-danger mt-1">
         {% for error in add_teacher_form.email.errors %}
+        {{ error }}<br>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    
+    <!-- contact -->
+    <div class="mb-3">
+      <label for="id_password" class="form-label">Contact</label>
+      {{ add_teacher_form.contact }}
+      {% if add_teacher_form.contact.errors %}
+      <div class="text-danger mt-1">
+        {% for error in add_teacher_form.contact.errors %}
         {{ error }}<br>
         {% endfor %}
       </div>
@@ -414,7 +427,7 @@ Admin - Dashboard
 <div class="container-fluid py-3">
   <div class="d-flex align-items-center mb-3">
     <h4 class="mb-0"><span class="brand-text" style="color:#007777;">Admin</span></h4>
-    <a href="{% url 'add_student' %}" class="ms-auto btn btn-sm btn-success">+ Add Student</a>
+    <a href="{% url 'add_student' %}" class="ms-auto btn btn-sm " style="background-color: #007777; color:#f8f9fa">+ Add Student</a>
   </div>
 </div>
 <!-- Header -->
@@ -426,7 +439,7 @@ Admin - Dashboard
              placeholder="Search Student..." 
              class="form-control me-sm-2 mb-2 mb-sm-0"
              value="{{ search_query }}">
-      <button type="submit" class="btn w-sm-auto" style="background-color: #007777;">Search</button>
+      <button type="submit" class="btn w-sm-auto" style="background-color: #007777; color:#f8f9fa">Search</button>
     </form>
   </div>
   <!-- Teacher Table -->
@@ -595,7 +608,7 @@ Admin - Dashboard
 <div class="container-fluid py-3">
   <div class="d-flex align-items-center flex-wrap mb-3">
     <h4 class="mb-0"><span class="brand-text" style="color:#007777;">Admin</span></h4>
-    <a href="{% url 'add_department' %}" class="ms-auto btn btn-sm btn-success mt-2 mt-sm-0">+ Add Department</a>
+    <a href="{% url 'add_department' %}" class="ms-auto btn btn-sm  mt-2 mt-sm-0" style="background-color: #007777; color:#f8f9fa">+ Add Department</a>
   </div>
 </div>
 
@@ -609,7 +622,7 @@ Admin - Dashboard
              placeholder="Search Department..." 
              class="form-control me-sm-2 mb-2 mb-sm-0"
              value="{{ search_query }}">
-      <button type="submit" class="btn btn-primary  w-sm-auto">Search</button>
+      <button type="submit" class="btn w-sm-auto" style="background-color: #007777; color:#f8f9fa" >Search</button>
     </form>
   </div>
 
@@ -724,7 +737,7 @@ Admin - Dashboard
     <h4 class="mb-0">
       <span class="brand-text" style="color:#007777;">Admin</span>
     </h4>
-    <a href="{% url 'upload_ebooks' %}" class="ms-auto btn btn-sm btn-success mt-2 mt-sm-0">
+    <a href="{% url 'upload_ebooks' %}" class="ms-auto btn btn-sm mt-2 mt-sm-0" style="background-color: #007777; color:#f8f9fa">
       + Upload Ebooks
     </a>
   </div>
@@ -740,7 +753,7 @@ Admin - Dashboard
              placeholder="Search Ebooks..." 
              class="form-control me-sm-2 mb-2 mb-sm-0"
              value="{{ search_query }}">
-      <button type="submit" class="btn btn-primary  w-sm-auto">Search</button>
+      <button type="submit" class="btn w-sm-auto" style="background-color: #007777; color:#f8f9fa" >Search</button>
     </form>
   </div>
 

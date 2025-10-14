@@ -296,9 +296,16 @@ class TeacherProfileForm(forms.ModelForm):
         label="Email"
     )
 
+    contact = forms.CharField(
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter Contact Number'
+        })
+    )
+
     class Meta:
         model = TeacherProfile
-        fields = ['name', 'profile_image', 'designation', 'department', 'password','email']  # include password
+        fields = ['name', 'profile_image', 'designation', 'department', 'password','email','contact']  # include password
 
         widgets = {
             'profile_image': forms.ClearableFileInput(attrs={'class': 'form-control'}),
